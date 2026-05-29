@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Ellora Caves Tours</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-page">
+  <main class="admin-shell">
+    <section class="admin-header">
+      <a class="brand app-brand" href="/"><img class="brand-logo" src="assets/logo.webp" alt="Ellora Caves Tours"></a>
+      <div>
+        <h1>Guide Admin Dashboard</h1>
+        <p>Select your guide profile, then manage only your own bookings, tours, reviews, and analytics.</p>
+      </div>
+    </section>
+
+    <section class="app-card guide-select-panel" id="guideSelectPanel">
+      <div class="section-head">
+        <div>
+          <h2>Select Guide</h2>
+          <p class="muted">Choose your profile to open a private dashboard.</p>
+        </div>
+      </div>
+      <div class="admin-guide-grid" id="guideCards"></div>
+      <p class="form-message" id="guideSelectMessage"></p>
+    </section>
+
+    <section class="app-card" id="loginPanel" hidden>
+      <button class="text-link back-login" id="backToGuides" type="button">Back to guide selection</button>
+      <h2 id="loginTitle">Guide Login</h2>
+      <p class="muted">Use your private guide password to manage your dashboard.</p>
+      <form id="loginForm" class="admin-form">
+        <input name="guideId" type="hidden">
+        <label>Password<input name="password" type="password" required></label>
+        <button class="btn btn-gold" type="submit">Login</button>
+      </form>
+      <p class="form-message"></p>
+    </section>
+
+    <section id="dashboardPanel" hidden>
+      <div class="admin-session-card">
+        <div>
+          <span>Logged in as</span>
+          <strong id="activeGuideName">Guide</strong>
+        </div>
+        <button class="btn btn-dark compact-btn" id="logoutButton" type="button">Logout</button>
+      </div>
+      <div class="stat-grid">
+        <article><strong id="statBookings">0</strong><span>Total Bookings</span></article>
+        <article><strong id="statConfirmed">0</strong><span>Confirmed</span></article>
+        <article><strong id="statPending">0</strong><span>New Requests</span></article>
+        <article><strong id="statRevenue">INR 0</strong><span>Booking Value</span></article>
+        <article><strong id="statTours">0</strong><span>Active Tours</span></article>
+        <article><strong id="statReviews">0</strong><span>Reviews</span></article>
+      </div>
+      <div class="crud-tabs" aria-label="Admin CRUD actions">
+        <button class="active" type="button" data-panel="createPanel">Create</button>
+        <button type="button" data-panel="readPanel">Read</button>
+        <button type="button" data-panel="readPanel">Update</button>
+        <button type="button" data-panel="readPanel">Delete</button>
+        <button type="button" data-panel="tourPanel">Tours</button>
+        <button type="button" data-panel="reviewPanel">Reviews</button>
+      </div>
+      <div class="app-card" id="tourPanel">
+        <div class="section-head">
+          <h2 id="tourFormTitle">Tour Control</h2>
+          <button class="btn btn-dark compact-btn" id="resetTourForm" type="button">Clear</button>
+        </div>
+        <form id="adminTourForm" class="admin-booking-form">
+          <input name="tourId" type="hidden">
+          <label>Tour Name<input name="name" type="text" required></label>
+          <label>Duration<input name="duration" type="text" placeholder="3 - 4 Hours" required></label>
+          <label>People Range<input name="peopleRange" type="text" placeholder="1 - 10 People" required></label>
+          <label>Price<input name="price" type="number" min="1" required></label>
+          <label>Badge<input name="badge" type="text" placeholder="Most Popular" required></label>
+          <label>Rating<input name="rating" type="text" placeholder="4.9 (320)" required></label>
+          <button class="btn btn-gold" type="submit">Save Tour</button>
+        </form>
+        <p class="form-message" id="tourFormMessage"></p>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Tour</th><th>Duration</th><th>People</th><th>Price</th><th>Badge</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="tourRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="app-card" id="createPanel">
+        <div class="section-head">
+          <h2 id="bookingFormTitle">Create Booking</h2>
+          <button class="btn btn-dark compact-btn" id="resetBookingForm" type="button">Clear</button>
+        </div>
+        <form id="adminBookingForm" class="admin-booking-form">
+          <input name="bookingId" type="hidden">
+          <label>Full Name<input name="name" type="text" required></label>
+          <label>Contact No<input name="phone" type="tel" required></label>
+          <label>Email<input name="email" type="email"></label>
+          <label>Date<input name="date" type="date" required></label>
+          <label>Time Slot<select name="timeSlot" required></select></label>
+          <label>Selected Tour<select name="tourId" required></select></label>
+          <label>People<input name="people" type="number" min="1" value="2" required></label>
+          <label>Add-on<input name="addon" type="text" placeholder="Optional"></label>
+          <label>Status<select name="status"><option value="new">new</option><option value="confirmed">confirmed</option><option value="completed">completed</option><option value="cancelled">cancelled</option></select></label>
+          <button class="btn btn-gold" type="submit">Save Booking</button>
+        </form>
+        <p class="form-message" id="adminFormMessage"></p>
+      </div>
+      <div class="app-card" id="readPanel">
+        <div class="section-head">
+          <h2>Read / Update / Delete Bookings</h2>
+          <button class="btn btn-dark compact-btn" id="refreshBookings" type="button">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Guest</th><th>Tour</th><th>Date</th><th>People</th><th>Value</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="bookingRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="app-card" id="reviewPanel">
+        <div class="section-head">
+          <h2>Read / Delete Reviews</h2>
+          <button class="btn btn-dark compact-btn" id="refreshReviews" type="button">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Traveler</th><th>Rating</th><th>Review</th><th>Date</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="reviewRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
